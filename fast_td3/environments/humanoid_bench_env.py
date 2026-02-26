@@ -36,7 +36,7 @@ def make_env(env_name, rank, render_mode=None, seed=0):
         max_episode_steps = 1000
 
     def _init():
-        import humanoid_bench  # noqa: F401 — must re-import in subprocess to register envs
+        import humanoid_bench  # noqa: F401, F811 — must re-import in subprocess to register envs
 
         env = gym.make(env_name, render_mode=render_mode)
         env = TimeLimit(env, max_episode_steps=max_episode_steps)

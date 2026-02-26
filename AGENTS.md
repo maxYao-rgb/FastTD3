@@ -30,8 +30,17 @@ python train.py --env_name h1hand-stand-v0 --no_cuda --no_use_wandb --no_compile
 ### Lint
 
 ```bash
-black --check fast_td3/
+black --check fast_td3/ tests/
+ruff check fast_td3/ tests/
 ```
+
+### Unit tests
+
+```bash
+python -m pytest tests/ -v
+```
+
+39 tests covering Actor, Critic, ReplayBuffer, EmpiricalNormalization, and an integration training loop on CPU.
 
 ### Key gotchas
 
