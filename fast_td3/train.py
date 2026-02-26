@@ -13,25 +13,28 @@ os.environ["JAX_DEFAULT_MATMUL_PRECISION"] = "highest"
 import random
 import time
 
-import tqdm
-import wandb
 import numpy as np
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import torch.optim as optim
-from torch.amp import autocast, GradScaler
-
+import tqdm
+import wandb
 from tensordict import TensorDict, from_module
+from torch.amp import GradScaler, autocast
 
 try:
-    from fast_td3.fast_td3_utils import EmpiricalNormalization, SimpleReplayBuffer, save_params
-    from fast_td3.hyperparams import get_args
     from fast_td3.fast_td3 import Actor, Critic
+    from fast_td3.fast_td3_utils import (
+        EmpiricalNormalization,
+        SimpleReplayBuffer,
+        save_params,
+    )
+    from fast_td3.hyperparams import get_args
 except ImportError:
     from fast_td3_utils import EmpiricalNormalization, SimpleReplayBuffer, save_params
     from hyperparams import get_args
+
     from fast_td3 import Actor, Critic
 
 torch.set_float32_matmul_precision("high")
@@ -129,11 +132,11 @@ def main():
         )
 
     n_act = envs.num_actions
-    n_obs = envs.num_obs if type(envs.num_obs) == int else envs.num_obs[0]
+    n_obs = envs.num_obs if isinstance(envs.num_obs, int) else envs.num_obs[0]
     if envs.asymmetric_obs:
         n_critic_obs = (
             envs.num_privileged_obs
-            if type(envs.num_privileged_obs) == int
+            if isinstance(envs.num_privileged_obs, int)
             else envs.num_privileged_obs[0]
         )
     else:
@@ -523,7 +526,7 @@ def main():
                         logs_dict = update_pol(data, logs_dict)
 
                 for param, target_param in zip(
-                    qnet.parameters(), qnet_target.parameters()
+                    qnet.parameters(), qnet_target.parameters(), strict=True
                 ):
                     target_param.data.copy_(
                         args.tau * param.data + (1 - args.tau) * target_param.data

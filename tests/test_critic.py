@@ -1,5 +1,6 @@
 import pytest
 import torch
+
 from fast_td3.fast_td3 import Critic, DistributionalQNetwork
 
 
@@ -7,8 +8,13 @@ class TestDistributionalQNetwork:
     @pytest.fixture
     def qnet(self):
         return DistributionalQNetwork(
-            n_obs=10, n_act=4, num_atoms=51, v_min=-10.0, v_max=10.0,
-            hidden_dim=64, device="cpu",
+            n_obs=10,
+            n_act=4,
+            num_atoms=51,
+            v_min=-10.0,
+            v_max=10.0,
+            hidden_dim=64,
+            device="cpu",
         )
 
     def test_forward_output_shape(self, qnet):
@@ -42,8 +48,13 @@ class TestCritic:
     @pytest.fixture
     def critic(self):
         return Critic(
-            n_obs=10, n_act=4, num_atoms=51, v_min=-10.0, v_max=10.0,
-            hidden_dim=64, device="cpu",
+            n_obs=10,
+            n_act=4,
+            num_atoms=51,
+            v_min=-10.0,
+            v_max=10.0,
+            hidden_dim=64,
+            device="cpu",
         )
 
     def test_forward_returns_two_heads(self, critic):

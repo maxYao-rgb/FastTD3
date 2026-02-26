@@ -14,12 +14,42 @@ def test_training_loop_cpu():
     n_obs, n_act, num_envs = 8, 3, 4
     device = "cpu"
 
-    actor = Actor(n_obs=n_obs, n_act=n_act, num_envs=num_envs, device=device, init_scale=0.01, hidden_dim=32)
-    actor_detach = Actor(n_obs=n_obs, n_act=n_act, num_envs=num_envs, device=device, init_scale=0.01, hidden_dim=32)
+    actor = Actor(
+        n_obs=n_obs,
+        n_act=n_act,
+        num_envs=num_envs,
+        device=device,
+        init_scale=0.01,
+        hidden_dim=32,
+    )
+    actor_detach = Actor(
+        n_obs=n_obs,
+        n_act=n_act,
+        num_envs=num_envs,
+        device=device,
+        init_scale=0.01,
+        hidden_dim=32,
+    )
     from_module(actor).data.to_module(actor_detach)
 
-    critic = Critic(n_obs=n_obs, n_act=n_act, num_atoms=21, v_min=-5.0, v_max=5.0, hidden_dim=32, device=device)
-    critic_target = Critic(n_obs=n_obs, n_act=n_act, num_atoms=21, v_min=-5.0, v_max=5.0, hidden_dim=32, device=device)
+    critic = Critic(
+        n_obs=n_obs,
+        n_act=n_act,
+        num_atoms=21,
+        v_min=-5.0,
+        v_max=5.0,
+        hidden_dim=32,
+        device=device,
+    )
+    critic_target = Critic(
+        n_obs=n_obs,
+        n_act=n_act,
+        num_atoms=21,
+        v_min=-5.0,
+        v_max=5.0,
+        hidden_dim=32,
+        device=device,
+    )
     critic_target.load_state_dict(critic.state_dict())
 
     obs_norm = EmpiricalNormalization(shape=n_obs, device=device)
@@ -28,7 +58,12 @@ def test_training_loop_cpu():
     actor_opt = optim.AdamW(actor.parameters(), lr=3e-4)
 
     rb = SimpleReplayBuffer(
-        n_env=num_envs, buffer_size=50, n_obs=n_obs, n_act=n_act, n_critic_obs=n_obs, device=device,
+        n_env=num_envs,
+        buffer_size=50,
+        n_obs=n_obs,
+        n_act=n_act,
+        n_critic_obs=n_obs,
+        device=device,
     )
 
     for step in range(20):
@@ -70,7 +105,9 @@ def test_training_loop_cpu():
         next_act = (actor(next_observations) + noise).clamp(-1.0, 1.0)
 
         with torch.no_grad():
-            q1_proj, q2_proj = critic_target.projection(next_observations, next_act, rew, bootstrap, 0.99)
+            q1_proj, q2_proj = critic_target.projection(
+                next_observations, next_act, rew, bootstrap, 0.99
+            )
 
         q1, q2 = critic(observations, act)
         loss = -torch.sum(q1_proj * F.log_softmax(q1, dim=1), dim=1).mean()

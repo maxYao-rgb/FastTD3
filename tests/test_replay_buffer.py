@@ -1,6 +1,7 @@
 import pytest
 import torch
 from tensordict import TensorDict
+
 from fast_td3.fast_td3_utils import SimpleReplayBuffer
 
 
@@ -88,8 +89,14 @@ class TestSimpleReplayBufferNStep:
 
     def test_nstep_sample_shapes(self):
         buf = SimpleReplayBuffer(
-            n_env=2, buffer_size=50, n_obs=4, n_act=2, n_critic_obs=4,
-            n_steps=3, gamma=0.99, device="cpu",
+            n_env=2,
+            buffer_size=50,
+            n_obs=4,
+            n_act=2,
+            n_critic_obs=4,
+            n_steps=3,
+            gamma=0.99,
+            device="cpu",
         )
         for _ in range(20):
             buf.extend(self._make_transition(2, 4, 2))
@@ -99,8 +106,14 @@ class TestSimpleReplayBufferNStep:
 
     def test_nstep_rewards_discounted(self):
         buf = SimpleReplayBuffer(
-            n_env=1, buffer_size=50, n_obs=2, n_act=1, n_critic_obs=2,
-            n_steps=3, gamma=0.5, device="cpu",
+            n_env=1,
+            buffer_size=50,
+            n_obs=2,
+            n_act=1,
+            n_critic_obs=2,
+            n_steps=3,
+            gamma=0.5,
+            device="cpu",
         )
         for _ in range(20):
             buf.extend(self._make_transition(1, 2, 1))
@@ -112,8 +125,13 @@ class TestSimpleReplayBufferNStep:
 class TestSimpleReplayBufferAsymmetric:
     def test_asymmetric_obs_storage(self):
         buf = SimpleReplayBuffer(
-            n_env=2, buffer_size=10, n_obs=4, n_act=2, n_critic_obs=8,
-            asymmetric_obs=True, device="cpu",
+            n_env=2,
+            buffer_size=10,
+            n_obs=4,
+            n_act=2,
+            n_critic_obs=8,
+            asymmetric_obs=True,
+            device="cpu",
         )
         t = TensorDict(
             {

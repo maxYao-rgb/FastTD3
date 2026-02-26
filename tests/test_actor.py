@@ -1,5 +1,6 @@
 import pytest
 import torch
+
 from fast_td3.fast_td3 import Actor
 
 
@@ -65,8 +66,12 @@ class TestActor:
         assert (actor.noise_scales <= actor.std_max).all()
 
     def test_init_scale_affects_output(self):
-        small = Actor(n_obs=10, n_act=4, num_envs=1, device="cpu", init_scale=0.001, hidden_dim=64)
-        large = Actor(n_obs=10, n_act=4, num_envs=1, device="cpu", init_scale=1.0, hidden_dim=64)
+        small = Actor(
+            n_obs=10, n_act=4, num_envs=1, device="cpu", init_scale=0.001, hidden_dim=64
+        )
+        large = Actor(
+            n_obs=10, n_act=4, num_envs=1, device="cpu", init_scale=1.0, hidden_dim=64
+        )
         obs = torch.randn(1, 10)
         small_out = small(obs).abs().mean()
         large_out = large(obs).abs().mean()

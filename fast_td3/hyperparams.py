@@ -1,5 +1,6 @@
 import os
 from dataclasses import dataclass
+
 import tyro
 
 
@@ -134,7 +135,6 @@ def get_args():
         "h1hand-basketball-v0": H1HandBasketballArgs,
         "h1hand-window-v0": H1HandWindowArgs,
         "h1hand-package-v0": H1HandPackageArgs,
-        "h1hand-truck-v0": H1HandTruckArgs,
         # MuJoCo Playground
         # NOTE: These tasks are not full list of MuJoCo Playground tasks
         "G1JoystickFlatTerrain": G1JoystickFlatTerrainArgs,
@@ -209,12 +209,6 @@ class H1HandPoleArgs(HumanoidBenchArgs):
 
 
 @dataclass
-class H1HandTruckArgs(HumanoidBenchArgs):
-    env_name: str = "h1hand-truck-v0"
-    total_timesteps: int = 500000
-
-
-@dataclass
 class H1HandMazeArgs(HumanoidBenchArgs):
     env_name: str = "h1hand-maze-v0"
     v_min: float = -1000.0
@@ -253,6 +247,7 @@ class H1HandPackageArgs(HumanoidBenchArgs):
 @dataclass
 class H1HandTruckArgs(HumanoidBenchArgs):
     env_name: str = "h1hand-truck-v0"
+    total_timesteps: int = 500000
     v_min: float = -1000.0
     v_max: float = 1000.0
 

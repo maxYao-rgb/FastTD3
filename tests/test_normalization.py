@@ -1,5 +1,6 @@
 import pytest
 import torch
+
 from fast_td3.fast_td3_utils import EmpiricalNormalization
 
 

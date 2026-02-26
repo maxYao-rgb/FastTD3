@@ -1,5 +1,3 @@
-from typing import Optional
-
 import gymnasium as gym
 import torch
 from isaaclab.app import AppLauncher
@@ -7,7 +5,6 @@ from isaaclab.app import AppLauncher
 app_launcher = AppLauncher(headless=True)
 simulation_app = app_launcher.app
 
-import isaaclab_tasks
 from isaaclab_tasks.utils.parse_cfg import parse_env_cfg
 
 
@@ -20,7 +17,7 @@ class IsaacLabEnv:
         device: str,
         num_envs: int,
         seed: int,
-        action_bounds: Optional[float] = None,
+        action_bounds: float | None = None,
     ):
         env_cfg = parse_env_cfg(
             task_name,
