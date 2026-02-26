@@ -25,9 +25,14 @@ from torch.amp import autocast, GradScaler
 
 from tensordict import TensorDict, from_module
 
-from fast_td3_utils import EmpiricalNormalization, SimpleReplayBuffer, save_params
-from hyperparams import get_args
-from fast_td3 import Actor, Critic
+try:
+    from fast_td3.fast_td3_utils import EmpiricalNormalization, SimpleReplayBuffer, save_params
+    from fast_td3.hyperparams import get_args
+    from fast_td3.fast_td3 import Actor, Critic
+except ImportError:
+    from fast_td3_utils import EmpiricalNormalization, SimpleReplayBuffer, save_params
+    from hyperparams import get_args
+    from fast_td3 import Actor, Critic
 
 torch.set_float32_matmul_precision("high")
 
@@ -77,7 +82,10 @@ def main():
     print(f"Using device: {device}")
 
     if args.env_name.startswith("h1hand-") or args.env_name.startswith("h1-"):
-        from environments.humanoid_bench_env import HumanoidBenchEnv
+        try:
+            from fast_td3.environments.humanoid_bench_env import HumanoidBenchEnv
+        except ImportError:
+            from environments.humanoid_bench_env import HumanoidBenchEnv
 
         env_type = "humanoid_bench"
         envs = HumanoidBenchEnv(args.env_name, args.num_envs, device=device)
@@ -86,7 +94,10 @@ def main():
             args.env_name, 1, render_mode="rgb_array", device=device
         )
     elif args.env_name.startswith("Isaac-"):
-        from environments.isaaclab_env import IsaacLabEnv
+        try:
+            from fast_td3.environments.isaaclab_env import IsaacLabEnv
+        except ImportError:
+            from environments.isaaclab_env import IsaacLabEnv
 
         env_type = "isaaclab"
         envs = IsaacLabEnv(
@@ -99,7 +110,10 @@ def main():
         eval_envs = envs
         render_env = envs
     else:
-        from environments.mujoco_playground_env import make_env
+        try:
+            from fast_td3.environments.mujoco_playground_env import make_env
+        except ImportError:
+            from environments.mujoco_playground_env import make_env
 
         # TODO: Check if re-using same envs for eval could reduce memory usage
         env_type = "mujoco_playground"
